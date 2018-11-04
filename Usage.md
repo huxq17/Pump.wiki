@@ -93,8 +93,8 @@ List<? extends DownloadInfo> downloadInfoList = Pump.getDownloadingList();
 | getName()| 获取下载文件名|
 | getProgress()| 获取下载进度 |
 | getContentLength()| 获取下载文件大小 |
-| getStatus()| 获取下载状态，详见[DownloadInfo.Status](http://www.baidu.com)|
+| getStatus()| 获取下载状态，详见[DownloadInfo.Status](https://github.com/huxq17/Pump/wiki/DownloadInfo.Status)|
 | getSpeed()| 获取下载速度 |
-| getErrorCode()| 获取下载失败信息， |
+| getErrorCode()| 获取下载失败信息，详见[ErrorCode](https://github.com/huxq17/Pump/wiki/DownloadInfo.Status)| |
 
 
