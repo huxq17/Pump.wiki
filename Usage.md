@@ -1,4 +1,4 @@
-#### 1. Config
+#### 1. Configuration
  
 ```
    DownloadConfig.newBuilder()
