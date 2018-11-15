@@ -1,21 +1,22 @@
 #### 1. Configuration
  
 ```
-   DownloadConfig.newBuilder()
-                //Set how many threads are used when downloading,default 3.
-                .setThreadNum(3)
-                //Set the maximum number of tasks to run, default 3.
-                .setMaxRunningTaskNum(3)
-                //Set whether to repeatedly download the downloaded file,default false.
-                .setForceReDownload(true)
-                .build();
+DownloadConfig.newBuilder(getApplicationContext())
+     //Set the maximum number of tasks to run, default 3.
+     .setMaxRunningTaskNum(3)
+     .build();
 ```
 Just configure it before downloading the first  task,It's best to do it in application's onCreate.
 ### 2.Download Task
 
 ```
  File file1 = new File(getExternalCacheDir().getAbsolutePath(), "download1.apk");
- Pump.download(url, file1.getAbsolutePath());
+ Pump.newRequest(url5, file1 .getAbsolutePath())
+      //Optionally,Set whether to repeatedly download the downloaded file,default false.
+      .forceReDownload(true)
+      //Optionally,Set how many threads are used when downloading,default 3.
+      .threadNum(3)
+      .submit();
 ```
 Download need url and file path。
 ### 3.Puase Task
