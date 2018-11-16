@@ -13,7 +13,7 @@ Just configure it before downloading the first  task,It's best to do it in appli
  File file1 = new File(getExternalCacheDir().getAbsolutePath(), "download1.apk");
  Pump.newRequest(url5, file1 .getAbsolutePath())
       //Optionally,Set whether to repeatedly download the downloaded file,default false.
-      .forceReDownload(false)
+      .forceReDownload(true)
       //Optionally,Set how many threads are used when downloading,default 3.
       .threadNum(3)
       .submit();
