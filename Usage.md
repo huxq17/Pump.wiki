@@ -24,12 +24,12 @@ Download need url and file path。
 ```
  Pump.pause(downloadInfo);
 ```
-See [DownloadObserver](https://github.com/huxq17/Pump/wiki/DownloadObserver#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#Get%20Task%20List)
+See [DownloadObserver](https://github.com/huxq17/Pump/wiki/DownloadObserver#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#get-task-list)
 ### Resume Paused Task
 ```
   Pump.resume(downloadInfo);
 ```
-See [DownloadObserver](https://github.com/huxq17/Pump/wiki/DownloadObserver#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#Get%20Task%20List)
+See [DownloadObserver](https://github.com/huxq17/Pump/wiki/DownloadObserver#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#get-task-list)
 ### Stop Task
 ```
   Pump.stop(downloadInfo);
@@ -50,8 +50,7 @@ List<? extends DownloadInfo> downloadInfoList = Pump.getDownloadedList();
 List<? extends DownloadInfo> downloadInfoList = Pump.getDownloadingList();
 ```
 All Tasks = completed Tasks + Downloading Tasks + Waiting Tasks。
-### DownloadObserver
-see [DownloadObserver](https://github.com/huxq17/Pump/wiki/DownloadObserver)
+
 ### DownloadInfo
 |Method|Annotation|
 |:-----|:-----|
