@@ -13,7 +13,7 @@ download success.
 download failed.
 
 ### getDownloadInfo
-Get download information.
+Get DownloadInfo.
 
 ### getStatus
 Get download status.
