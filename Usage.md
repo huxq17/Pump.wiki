@@ -16,6 +16,9 @@ Just configure it before downloading the first  task,It's best to do it in appli
       .forceReDownload(true)
       //Optionally,Set how many threads are used when downloading,default 3.
       .threadNum(3)
+      //Tag download task, can use {@link Pump#getDownloadListByTag(String)} to get download list
+      //filter by tag,and use {@link DownloadInfo#getTag()} to get tag.
+      .tag("tag this download task.")
       .submit();
 ```
 Download need url and file path。
@@ -24,12 +27,12 @@ Download need url and file path。
 ```
  Pump.pause(downloadInfo);
 ```
-See [DownloadObserver](https://github.com/huxq17/Pump/wiki/DownloadObserver#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#get-task-list)
+See [DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadObserver#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#get-task-list)
 ### Resume Paused Task
 ```
   Pump.resume(downloadInfo);
 ```
-See [DownloadObserver](https://github.com/huxq17/Pump/wiki/DownloadObserver#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#get-task-list)
+See [DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadObserver#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#get-task-list)
 ### Stop Task
 ```
   Pump.stop(downloadInfo);
@@ -48,6 +51,8 @@ List<? extends DownloadInfo> downloadInfoList = Pump.getAllDownloadList();
 List<? extends DownloadInfo> downloadInfoList = Pump.getDownloadedList();
 //Get the downloading Task
 List<? extends DownloadInfo> downloadInfoList = Pump.getDownloadingList();
+//Get the download task filter by tag.
+List<? extends DownloadInfo> downloadInfoList = Pump.getDownloadListByTag("tag");
 ```
 All Tasks = completed Tasks + Downloading Tasks + Waiting Tasks。
 
