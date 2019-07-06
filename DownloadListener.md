@@ -27,7 +27,7 @@ Enable this Observer.
 ### Example 
 At Activity:
 ```
- DownloadObserver downloadObserver = new DownloadObserver() {
+ DownloadListener downloadObserver = new DownloadListener() {
         @Override
         public void onProgress(int progress) {
             progressDialog.setProgress(progress);
