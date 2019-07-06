@@ -25,7 +25,7 @@ Disable this observer and Pump will remove this observer later.
 Enable this Observer.
 
 ### Example 
-At Activity:
+Listen all download task:
 ```
  DownloadListener downloadObserver = new DownloadListener() {
         @Override
@@ -67,5 +67,34 @@ At Activity:
         super.onStop();
         //Disable this observer and Pump will remove this observer later.
         downloadObserver.disable();
+    }
+```
+Listen special task:
+```
+    Pump.newRequest(url5, pipixiaFile.getAbsolutePath())
+        //listen url download progress.
+        .listener(new DownloadListener(url5) {
+        @Override
+        public void onProgress(int progress) {
+             progressDialog.setProgress(progress);
+        }
+
+         @Override
+         public void onSuccess() {
+            Toast.makeText(MainActivity.this, "Download Finished", Toast.LENGTH_SHORT).show();
+        }
+
+        @Override
+        public void onFailed() {
+            Toast.makeText(MainActivity.this, "Download failed", Toast.LENGTH_SHORT).show();
+        }
+     })
+     .submit();
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        //unSubscribe url5 download listener.
+        Pump.unSubscribe(url5);
     }
 ```
