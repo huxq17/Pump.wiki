@@ -27,12 +27,12 @@ Download need url and file path。
 ```
  Pump.pause(downloadInfo);
 ```
-See [DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadObserver#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#get-task-list)
+See [DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#get-task-list)
 ### Resume Paused Task
 ```
   Pump.resume(downloadInfo);
 ```
-See [DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadObserver#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#get-task-list)
+See [DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#get-task-list)
 ### Stop Task
 ```
   Pump.stop(downloadInfo);
