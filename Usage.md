@@ -40,6 +40,8 @@ See [DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener#getD
 When the page is closed, call this method to stop the task if necessary.
 ### Delete Task
 ```
+   //delete task by tag.
+   Pump.delete("tag");
    Pump.delete(downloadInfo);
 ```
 ### Get Task List
