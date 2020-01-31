@@ -1,62 +1,181 @@
-#### Configuration
- 
+### Configuration
+Configuration is not necessary，can download normally without configuration.
+
+- **setMaxRunningTaskNum(int)** Set the maximum number of tasks to run,default 3, Optionally.
+- **setMinUsableStorageSpace(long)** Set the minimum available storage space size for downloading to avoid insufficient storage space during downloading, default is 4kb, Optionally.
+- **setDownloadConnectionFactory(DownloadConnection.Factory)** Set download connection factory,you can use yourself okhttpClient by use [OkHttpDownloadConnection.Factory](https://github.com/huxq17/Pump/blob/master/library/src/main/java/com/huxq17/download/core/connection/OkHttpDownloadConnection.java)：
 ```
-DownloadConfig.newBuilder(getApplicationContext())
-     //Set the maximum number of tasks to run, default 3.
-     .setMaxRunningTaskNum(3)
-     .build();
+setDownloadConnectionFactory(new OkHttpDownloadConnection.Factory("yourself okhttpclient"))
 ```
-Just configure it before downloading the first  task,It's best to do it in application's onCreate.
-### Download Task
+If you want custom http connection,you can implement [DownloadConnection.Factory](https://github.com/huxq17/Pump/blob/master/library/src/main/java/com/huxq17/download/core/connection/DownloadConnection.java).
+- **addDownloadInterceptor(DownloadInterceptor)** Add download interceptor that can use for unzip download file and verify download file MD5,and so on.
+
+-  **Usage**
+```
+  DownloadConfig.newBuilder()
+        //Optionally.
+        .setMaxRunningTaskNum(2)
+        //Optionally.
+        .setMinUsableStorageSpace(4 * 1024L)
+        //Optionally.
+        .setDownloadConnectionFactory(new OkHttpDownloadConnection.Factory(OKHttpUtil.get()))
+        //Optionally.
+        .addDownloadInterceptor(new DownloadInterceptor() {
+                    @Override
+                    public DownloadInfo intercept(DownloadChain chain) {
+                        DownloadRequest downloadRequest = chain.request();
+                        DownloadInfo downloadInfo = chain.proceed(downloadRequest);
+                        if (downloadInfo.isFinished()) {
+                            //verify md5.
+                            File downloadFile = new File(downloadInfo.getFilePath());
+                            String fileMD5 = Utils.getMD5ByBase64(downloadFile);
+                            String serverMD5 = downloadInfo.getMD5();
+                            LogUtil.e("fileMD5=" + fileMD5 + ";serverMD5=" + serverMD5);
+                            if (!TextUtils.isEmpty(serverMD5) && !serverMD5.equals(fileMD5)) {
+                                //setErrorCode will make download failed.
+                                downloadInfo.setErrorCode(MD5_VERIFY_FAILED);
+                                FileUtil.deleteFile(downloadFile);
+                            }
+
+                            //unzip file here if need.
+                        }
+                        return downloadInfo;
+                    }
+                })
+        .build();
+```
+
+
+### Submit download task
+- **newRequest(url,storagePath)** New request need download url ，storage path is not necessary,if don't assign storage path, file will be download into cache directory.
+
+- **listener(DownloadListener)** Set Download listener,Optionally,listen download progress，If listener is non-static inner class，you must remove the listener at the right time，**otherwise will cause out of memory**，refer to[DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener)。
+
+- **setId(id)** Optionally,Pump uniquely identifies the download task by id，default id is download url.
+
+- **tag(tag)** Tag download task, can use Pump#getDownloadListByTag(String) to get download list filter by tag,and use DownloadInfo#getTag() to get tag.
+- **forceReDownload(force)** Set whether to repeatedly download the downloaded file,default false.
+
+- **setRetry(retryCount, delayMillis)** Set retry count and retry interval
+
+- **setDownloadTaskExecutor(DownloadTaskExecutor)**
+ Set download task executor, optionally,[see more](https://github.com/huxq17/Pump/wiki/%E4%B8%8B%E8%BD%BD%E5%88%86%E6%B5%81).
+- **submit()** submit download task.
+
+- **Usage**
+```
+Pump.newRequest(url)
+        //Set id,Optionally
+        .setId(id)
+        //Set tag,Optionally
+        .tag(tag)
+        //Set DownloadTaskExecutor,Optionally
+        .setDownloadTaskExecutor(DemoApplication.getInstance().musicDownloadDispatcher)
+        //Set listener,Optionally
+        .listener(new DownloadListener() {
+            @Override
+             public void onSuccess() {}
+
+            @Override
+            public void onFailed() {}
+
+            @Override
+            public void onProgress(int progress) {
+              DownloadInfo downloadInfo = getDownloadInfo();
+              //Get download file
+              File downloadFile = new File(downloadInfo.getFilePath());
+              //Get download url
+              String url = downloadInfo.getUrl();
+              //Get download speed
+              String speed = downloadInfo.getSpeed();
+            }
+    })
+    .submit();
+```
+
+### Delete download
+Delete download will delete local cache files and   database records,so it should to be performed on a different thread than UI thread. If you use RxJava, you can avoid ANR by using [RxPump](https://github.com/huxq17/Pump/blob/master/library/src/main/java/com/huxq17/download/RxPump.java),or remove RxJava dependences from build.gradle and use [Pump](https://github.com/huxq17/Pump/blob/master/library/src/main/java/com/huxq17/download/Pump.java) instead. In a word,it is recommended to delete download in an non-UI thread.
+- Pump
+```
+   //Delete downloads by Tag，to delete a group of task
+   Pump.deleteByTag("tag");
+   //Delete a download by special download id.
+   Pump.deleteById("id");
+```
+- RxPump
 
 ```
- File file1 = new File(getExternalCacheDir().getAbsolutePath(), "download1.apk");
- Pump.newRequest(url5, file1 .getAbsolutePath())
-      //Optionally,Set whether to repeatedly download the downloaded file,default false.
-      .forceReDownload(true)
-      //Optionally,Set how many threads are used when downloading,default 3.
-      .threadNum(3)
-      //Tag download task, can use {@link Pump#getDownloadListByTag(String)} to get download list
-      //filter by tag,and use {@link DownloadInfo#getTag()} to get tag.
-      .tag("tag this download task.")
-      .submit();
+ //Delete downloads by Tag，to delete a group of task
+ RxPump.deleteByTag("tag")
+    .subscribeOn(Schedulers.io())
+    .subscribe();
+  //Delete a download by special download id.
+ RxPump.deleteById("id")
+    .subscribeOn(Schedulers.io())
+    .subscribe();
 ```
-Download need url and file path。
-### Puase Task
+
+### Get download list
+Get download list will query local database.
+- Pump
+```
+//Get all download list
+List<DownloadInfo> downloadInfoList = Pump.getAllDownloadList();
+//Get completed download list
+List<DownloadInfo> downloadInfoList = Pump.getDownloadedList();
+//Get downloading list
+List<DownloadInfo> downloadInfoList = Pump.getDownloadingList();
+//Get download list by tag
+List<DownloadInfo> downloadInfoList = Pump.getDownloadListByTag("tag");
+//Get download list by id
+DownloadInfo downloadInfoList = Pump.getDownloadInfoById("id");
+```
+- RxPump
 
 ```
- Pump.pause(downloadInfo);
+  RxPump.getAllDownloadList()
+        .subscribeOn(Schedulers.io())
+        .observeOn(AndroidSchedulers.mainThread())
+         .subscribe(new Consumer<List<DownloadInfo>>() {
+            @Override
+            public void accept(List<DownloadInfo> downloadInfoList) {
+                // The code that use download list.
+            }
+        });
+    //Several methods for Pump have the same name as the RxPump method，i'm not post them all。
 ```
-See [DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#get-task-list)
-### Resume Paused Task
+### Download success or not
+- Pump
+
+``` 
+    //Return true if download successful
+    boolean succeed = Pump.hasDownloadSucceed(id);
+    //Return download file if download successful,or return null
+    File downloadFile= Pump.getFileIfSucceed(id);
 ```
-  Pump.resume(downloadInfo);
+- RxPump
+
 ```
-See [DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener#getDownloadInfo) and [Get Task List](https://github.com/huxq17/Pump/wiki/Usage#get-task-list)
-### Stop Task
+    RxPump.hasDownloadSucceed(id)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(new Consumer<Boolean>() {
+                @Override
+                public void accept(Boolean isSucceed) {
+                    //isSucceed is true if download successful
+                }
+            });
+
+    RxPump.getFileIfSucceed(id)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(new Consumer<File>() {
+                @Override
+                public void accept(File file) throws Exception {
+                    //file isn't null if download successful.
+                }
+            });
 ```
-  Pump.stop(downloadInfo);
-```
-When the page is closed, call this method to stop the task if necessary.
-### Delete Task
-```
-   //delete task by tag.
-   Pump.delete("tag");
-   Pump.delete(downloadInfo);
-```
-### Get Task List
-  
-```
- //Get all the download tasks
-List<? extends DownloadInfo> downloadInfoList = Pump.getAllDownloadList();
-//Get the completed download task
-List<? extends DownloadInfo> downloadInfoList = Pump.getDownloadedList();
-//Get the downloading Task
-List<? extends DownloadInfo> downloadInfoList = Pump.getDownloadingList();
-//Get the download task filter by tag.
-List<? extends DownloadInfo> downloadInfoList = Pump.getDownloadListByTag("tag");
-```
-All Tasks = completed Tasks + Downloading Tasks + Waiting Tasks。
 
 ### DownloadInfo
 |Method|Annotation|
@@ -71,5 +190,3 @@ All Tasks = completed Tasks + Downloading Tasks + Waiting Tasks。
 | getStatus()| Get download status.For more,see [DownloadInfo.Status](https://github.com/huxq17/Pump/wiki/DownloadInfo.Status)|
 | getSpeed()| Get download Speed |
 | getErrorCode()| Get download error infomation，For more,see [ErrorCode](https://github.com/huxq17/Pump/wiki/ErrorCode)|
-
-
