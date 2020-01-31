@@ -46,7 +46,7 @@ If you want custom http connection,you can implement [DownloadConnection.Factory
 ```
 
 
-### Submit download task
+### Submit Download Task
 - **newRequest(url,storagePath):** New request need download url，storage path is not necessary,if don't assign storage path, file will be download into cache directory.
 
 - **listener(DownloadListener):** Set download listener,optionally,listen download progress，If listener is non-static inner class，you must remove the listener at the right time，**otherwise will cause out of memory**，refer to[DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener)。
@@ -93,7 +93,7 @@ Pump.newRequest(url)
     .submit();
 ```
 
-### Delete download
+### Delete Download
 Delete download will delete local cache files and   database records,so it should to be performed on a different thread than UI thread. If you use RxJava, you can avoid ANR by using [RxPump](https://github.com/huxq17/Pump/blob/master/library/src/main/java/com/huxq17/download/RxPump.java),or remove RxJava dependences from build.gradle and use [Pump](https://github.com/huxq17/Pump/blob/master/library/src/main/java/com/huxq17/download/Pump.java) instead. In a word,it is recommended to delete download in an non-UI thread.
 - Pump
 ```
@@ -115,7 +115,7 @@ Delete download will delete local cache files and   database records,so it shoul
     .subscribe();
 ```
 
-### Get download list
+### Get Download List
 Get download list will query local database.
 - Pump
 ```
@@ -144,7 +144,7 @@ DownloadInfo downloadInfoList = Pump.getDownloadInfoById("id");
         });
     //Several methods for Pump have the same name as the RxPump method，I'm not post them all。
 ```
-### Download success or not
+### Download Success Or Not
 - Pump
 
 ``` 
