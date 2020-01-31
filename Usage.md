@@ -3,7 +3,7 @@ Configuration is not necessary，can download normally without configuration.
 
 - **setMaxRunningTaskNum(int)** Set the maximum number of tasks to run,default 3, Optionally.
 - **setMinUsableStorageSpace(long)** Set the minimum available storage space size for downloading to avoid insufficient storage space during downloading, default is 4kb, Optionally.
-- **setDownloadConnectionFactory(DownloadConnection.Factory)** Set download connection factory,you can use yourself okhttpClient by use [OkHttpDownloadConnection.Factory](https://github.com/huxq17/Pump/blob/master/library/src/main/java/com/huxq17/download/core/connection/OkHttpDownloadConnection.java)：
+- **setDownloadConnectionFactory(DownloadConnection.Factory)** Set download connection factory,you can use yourself okhttpClient by use [OkHttpDownloadConnection.Factory](https://github.com/huxq17/Pump/blob/master/library/src/main/java/com/huxq17/download/core/connection/OkHttpDownloadConnection.java):
 ```
 setDownloadConnectionFactory(new OkHttpDownloadConnection.Factory("yourself okhttpclient"))
 ```
@@ -51,7 +51,7 @@ If you want custom http connection,you can implement [DownloadConnection.Factory
 
 - **listener(DownloadListener)** Set Download listener,Optionally,listen download progress，If listener is non-static inner class，you must remove the listener at the right time，**otherwise will cause out of memory**，refer to[DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener)。
 
-- **setId(id)** Optionally,Pump uniquely identifies the download task by id，default id is download url.
+- **setId(id)** Set id for download task, id is the unique identifier for download task，default id is download url.
 
 - **tag(tag)** Tag download task, can use Pump#getDownloadListByTag(String) to get download list filter by tag,and use DownloadInfo#getTag() to get tag.
 - **forceReDownload(force)** Set whether to repeatedly download the downloaded file,default false.
@@ -142,7 +142,7 @@ DownloadInfo downloadInfoList = Pump.getDownloadInfoById("id");
                 // The code that use download list.
             }
         });
-    //Several methods for Pump have the same name as the RxPump method，i'm not post them all。
+    //Several methods for Pump have the same name as the RxPump method，I'm not post them all。
 ```
 ### Download success or not
 - Pump
