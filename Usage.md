@@ -1,8 +1,8 @@
 ### Configuration
 Configuration is not necessary，can download normally without configuration.
 
-- **setMaxRunningTaskNum(int):** Set the maximum number of tasks to run,default 3, Optionally.
-- **setMinUsableStorageSpace(long):** Set the minimum available storage space size for downloading to avoid insufficient storage space during downloading, default is 4kb, Optionally.
+- **setMaxRunningTaskNum(int):** Set the maximum number of tasks to run,default 3, optionally.
+- **setMinUsableStorageSpace(long):** Set the minimum available storage space size for downloading to avoid insufficient storage space during downloading, default is 4kb, optionally.
 - **setDownloadConnectionFactory(DownloadConnection.Factory):** Set download connection factory,you can use yourself okhttpClient by use [OkHttpDownloadConnection.Factory](https://github.com/huxq17/Pump/blob/master/library/src/main/java/com/huxq17/download/core/connection/OkHttpDownloadConnection.java):
 ```
 setDownloadConnectionFactory(new OkHttpDownloadConnection.Factory("yourself okhttpclient"))
@@ -49,7 +49,7 @@ If you want custom http connection,you can implement [DownloadConnection.Factory
 ### Submit download task
 - **newRequest(url,storagePath):** New request need download url，storage path is not necessary,if don't assign storage path, file will be download into cache directory.
 
-- **listener(DownloadListener):** Set Download listener,Optionally,listen download progress，If listener is non-static inner class，you must remove the listener at the right time，**otherwise will cause out of memory**，refer to[DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener)。
+- **listener(DownloadListener):** Set download listener,optionally,listen download progress，If listener is non-static inner class，you must remove the listener at the right time，**otherwise will cause out of memory**，refer to[DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener)。
 
 - **setId(id):** Set id for download task, id is the unique identifier for download task，default id is download url.
 
@@ -65,13 +65,13 @@ If you want custom http connection,you can implement [DownloadConnection.Factory
 - **Usage**
 ```
 Pump.newRequest(url)
-        //Set id,Optionally
+        //Set id,optionally
         .setId(id)
-        //Set tag,Optionally
+        //Set tag,optionally
         .tag(tag)
-        //Set DownloadTaskExecutor,Optionally
+        //Set DownloadTaskExecutor,optionally
         .setDownloadTaskExecutor(DemoApplication.getInstance().musicDownloadDispatcher)
-        //Set listener,Optionally
+        //Set listener,optionally
         .listener(new DownloadListener() {
             @Override
              public void onSuccess() {}
