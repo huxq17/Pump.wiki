@@ -1,14 +1,14 @@
 ### Configuration
 Configuration is not necessary，can download normally without configuration.
 
-- **setMaxRunningTaskNum(int)** Set the maximum number of tasks to run,default 3, Optionally.
-- **setMinUsableStorageSpace(long)** Set the minimum available storage space size for downloading to avoid insufficient storage space during downloading, default is 4kb, Optionally.
-- **setDownloadConnectionFactory(DownloadConnection.Factory)** Set download connection factory,you can use yourself okhttpClient by use [OkHttpDownloadConnection.Factory](https://github.com/huxq17/Pump/blob/master/library/src/main/java/com/huxq17/download/core/connection/OkHttpDownloadConnection.java):
+- **setMaxRunningTaskNum(int):** Set the maximum number of tasks to run,default 3, Optionally.
+- **setMinUsableStorageSpace(long):** Set the minimum available storage space size for downloading to avoid insufficient storage space during downloading, default is 4kb, Optionally.
+- **setDownloadConnectionFactory(DownloadConnection.Factory):** Set download connection factory,you can use yourself okhttpClient by use [OkHttpDownloadConnection.Factory](https://github.com/huxq17/Pump/blob/master/library/src/main/java/com/huxq17/download/core/connection/OkHttpDownloadConnection.java):
 ```
 setDownloadConnectionFactory(new OkHttpDownloadConnection.Factory("yourself okhttpclient"))
 ```
 If you want custom http connection,you can implement [DownloadConnection.Factory](https://github.com/huxq17/Pump/blob/master/library/src/main/java/com/huxq17/download/core/connection/DownloadConnection.java).
-- **addDownloadInterceptor(DownloadInterceptor)** Add download interceptor that can use for unzip download file and verify download file MD5,and so on.
+- **addDownloadInterceptor(DownloadInterceptor):** Add download interceptor that can use for unzip download file and verify download file MD5,and so on.
 
 -  **Usage**
 ```
@@ -47,20 +47,20 @@ If you want custom http connection,you can implement [DownloadConnection.Factory
 
 
 ### Submit download task
-- **newRequest(url,storagePath)** New request need download url，storage path is not necessary,if don't assign storage path, file will be download into cache directory.
+- **newRequest(url,storagePath):** New request need download url，storage path is not necessary,if don't assign storage path, file will be download into cache directory.
 
-- **listener(DownloadListener)** Set Download listener,Optionally,listen download progress，If listener is non-static inner class，you must remove the listener at the right time，**otherwise will cause out of memory**，refer to[DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener)。
+- **listener(DownloadListener):** Set Download listener,Optionally,listen download progress，If listener is non-static inner class，you must remove the listener at the right time，**otherwise will cause out of memory**，refer to[DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener)。
 
-- **setId(id)** Set id for download task, id is the unique identifier for download task，default id is download url.
+- **setId(id):** Set id for download task, id is the unique identifier for download task，default id is download url.
 
-- **tag(tag)** Tag download task, can use Pump#getDownloadListByTag(String) to get download list filter by tag,and use DownloadInfo#getTag() to get tag.
-- **forceReDownload(force)** Set whether to repeatedly download the downloaded file,default false.
+- **tag(tag):** Tag download task, can use Pump#getDownloadListByTag(String) to get download list filter by tag,and use DownloadInfo#getTag() to get tag.
+- **forceReDownload(force):** Set whether to repeatedly download the downloaded file,default false.
 
-- **setRetry(retryCount, delayMillis)** Set retry count and retry interval
+- **setRetry(retryCount, delayMillis):** Set retry count and retry interval
 
-- **setDownloadTaskExecutor(DownloadTaskExecutor)**
+- **setDownloadTaskExecutor(DownloadTaskExecutor):**
  Set download task executor, optionally,[see more](https://github.com/huxq17/Pump/wiki/%E4%B8%8B%E8%BD%BD%E5%88%86%E6%B5%81).
-- **submit()** submit download task.
+- **submit():** submit download task.
 
 - **Usage**
 ```
