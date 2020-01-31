@@ -47,7 +47,7 @@ If you want custom http connection,you can implement [DownloadConnection.Factory
 
 
 ### Submit download task
-- **newRequest(url,storagePath)** New request need download url ，storage path is not necessary,if don't assign storage path, file will be download into cache directory.
+- **newRequest(url,storagePath)** New request need download url，storage path is not necessary,if don't assign storage path, file will be download into cache directory.
 
 - **listener(DownloadListener)** Set Download listener,Optionally,listen download progress，If listener is non-static inner class，you must remove the listener at the right time，**otherwise will cause out of memory**，refer to[DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener)。
 
