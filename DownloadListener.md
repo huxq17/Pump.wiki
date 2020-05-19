@@ -1,28 +1,41 @@
 
+### DownloadListener()
+空的构造函数，适用于后台下载<br>
+Empty constructor,for download in the background.
 
-### filter
- Filter the download information to be received, all received by default.
+### DownloadListener(FragmentActivity)
+DownloadListener可以感知activity的生命周期，并且在页面销毁的时候自动移除监听，很智能并且不会造成内存泄漏<br>
+DownloadListener can aware of activity's lifecycle, and will remove this listener when the activity is destroyed.
 
-### onProgress
+### DownloadListener(Fragment)
+DownloadListener可以感知fragment的生命周期，并且在页面销毁的时候自动移除监听。<br>
+DownloadListener can aware of fragment's lifecycle, and will remove this listener when the fragment is destroyed.
+
+### disable()
+禁用此监听，并且Pump会移除它。<br>
+Disable this downloadListener and Pump will remove this downloadListener later.
+
+### enable()
+启用此监听，开始接收下载进度和结果。<br>
+Enable this downloadListener,start receiving download progress and results.
+
+### onProgress(int)
 downloading.
 
-### onSuccess
+### onSuccess()
 download success.
 
-### onFailed
+### onFailed()
 download failed.
 
-### getDownloadInfo
+### getDownloadInfo()
 Get DownloadInfo.
 
-### getStatus
+### getStatus()
 Get download status.
 
-### disable
-Disable this observer and Pump will remove this observer later.
-
-### enable
-Enable this Observer.
+### filter(DownloadInfo)
+ Filter the download information to be received, all received by default.
 
 ### Example 
 Listen all download task:
