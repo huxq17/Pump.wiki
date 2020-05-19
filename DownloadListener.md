@@ -40,7 +40,7 @@ Get download status.
 ### Example 
 Listen all download task:
 ```
- DownloadListener downloadObserver = new DownloadListener() {
+ DownloadListener downloadListener = new DownloadListener() {
         @Override
         public void onProgress(int progress) {
             progressDialog.setProgress(progress);
@@ -72,14 +72,14 @@ Listen all download task:
     protected void onStart() {
         super.onStart();
         //Enable this Observer.
-        downloadObserver.enable();
+        downloadListener.enable();
     }
 
     @Override
     protected void onStop() {
         super.onStop();
-        //Disable this observer and Pump will remove this observer later.
-        downloadObserver.disable();
+        //Disable this listener and Pump will remove this observer later.
+        downloadListener.disable();
     }
 ```
 Listen special task:
@@ -103,11 +103,4 @@ Listen special task:
         }
      })
      .submit();
-
-    @Override
-    protected void onStop() {
-        super.onStop();
-        //unSubscribe url5 download listener.
-        Pump.unSubscribe(url5);
-    }
 ```
