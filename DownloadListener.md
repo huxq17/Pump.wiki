@@ -86,7 +86,7 @@ Listen special task:
 ```
     Pump.newRequest(url5, pipixiaFile.getAbsolutePath())
         //listen url5 download progress.
-        .listener(new DownloadListener() {
+        .listener(new DownloadListener(MainActivity.this) {
         @Override
         public void onProgress(int progress) {
              progressDialog.setProgress(progress);
