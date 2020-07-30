@@ -67,6 +67,8 @@ If you want custom http connection,you can implement [DownloadConnection.Factory
 Pump.newRequest(url)
         //Set id,optionally
         .setId(id)
+        //Set a OKHttp request builder,specify http method, head and params,optionally
+        .setRequestBuilder(new Request.Builder())
         //Set tag,optionally
         .tag(tag)
         //Set DownloadTaskExecutor,optionally
