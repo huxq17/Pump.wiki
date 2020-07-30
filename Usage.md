@@ -52,7 +52,7 @@ If you want custom http connection,you can implement [DownloadConnection.Factory
 - **listener(DownloadListener):** Set download listener,optionally,listen download progress,[DownloadListener](https://github.com/huxq17/Pump/wiki/DownloadListener) can aware of page's lifecycle,if pass activity or fragment as a parameter in the constructor,DownloadListener will automatically removed when the page is destroyed.
 
 - **setId(id):** Set id for download task, id is the unique identifier for download task，default id is download url.
-
+- **setRequestBuilder(okhttp's Request Builder):** Set a OKHttp request builder, can customize download network request.
 - **tag(tag):** Tag download task, can use Pump#getDownloadListByTag(String) to get download list filter by tag,and use DownloadInfo#getTag() to get tag.
 - **forceReDownload(force):** Set whether to repeatedly download the downloaded file,default false.
 
