@@ -12,7 +12,7 @@ If you want custom http connection,you can implement [DownloadConnection.Factory
 
 -  **Usage**
 ```
-  DownloadConfig.newBuilder()
+  Pump.newConfigBuilder()
         //Optionally.
         .setMaxRunningTaskNum(2)
         //Optionally.
